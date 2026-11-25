@@ -60,10 +60,23 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
+
+
+		<!-- OPCION A: LOG4J2 (usa log4j2-spring.xml) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-log4j2</artifactId>
 		</dependency>
+
+		<!-- OPCION B: LOGBACK (usa logback-spring.xml) -->
+		<!--
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-logging</artifactId>
+		</dependency>
+		-->
+
+		
 		<dependency>
 			<groupId>org.springdoc</groupId>
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
