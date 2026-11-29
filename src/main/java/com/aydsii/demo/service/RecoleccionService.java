@@ -15,19 +15,21 @@ import com.aydsii.demo.repository.PuntoRecoleccionRepository;
 import com.aydsii.demo.repository.RecoleccionRepository;
 import com.aydsii.demo.repository.TipoMaterialRepository;
 import com.aydsii.demo.repository.UsuarioRepository;
+import com.aydsii.demo.util.ReglasUsuario;
+
 import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.aydsii.demo.util.ReglasUsuario;
 
 @Service
 @RequiredArgsConstructor
 public class RecoleccionService {
 
-    // Ajustar al valor real que se guarda en la columna usuario.rol
-    private static final String ROL_RECOLECTOR = "RECOLECTOR";
+    private final ReglasUsuario reglasUsuario = ReglasUsuario.getInstance();
 
     private final UsuarioRepository usuarioRepository;
     private final PuntoRecoleccionRepository puntoRecoleccionRepository;
@@ -46,7 +48,7 @@ public class RecoleccionService {
         }
 
         Usuario recolector = usuarioRepository.findById(idRecolector)
-                .filter(usuario -> ROL_RECOLECTOR.equalsIgnoreCase(usuario.getRol()))
+                .filter(u -> reglasUsuario.puedeRealizar(u, ReglasUsuario.Accion.REGISTRAR_RECOLECCION))
                 .orElseThrow(() -> new RecursoNoEncontradoException(
                         "No existe un recolector con id " + idRecolector));
 

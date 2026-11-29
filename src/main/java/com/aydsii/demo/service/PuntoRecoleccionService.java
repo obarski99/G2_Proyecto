@@ -37,7 +37,7 @@ public class PuntoRecoleccionService {
         // Solo un administrador habilitado puede registrar puntos
         Usuario admin = usuarioRepository.findById(dto.getAdministradorId())
                 .orElseThrow(() -> new AccesoDenegadoException("Usuario no autorizado"));
-        if (!reglasUsuario.esAdministradorHabilitado(admin)) {
+        if (!reglasUsuario.puedeRealizar(admin, ReglasUsuario.Accion.REGISTRAR_PUNTO)) {
             throw new AccesoDenegadoException("Solo un administrador habilitado puede registrar puntos de recolección");
         }
 

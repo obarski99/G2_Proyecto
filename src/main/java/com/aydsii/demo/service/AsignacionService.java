@@ -49,7 +49,7 @@ public class AsignacionService {
                                         log.warn("Administrador inexistente: id={}", dto.getAdministradorId());
                                         return new AccesoDenegadoException("Usuario no autorizado");
                                 });
-                if (!reglasUsuario.esAdministradorHabilitado(admin)) {
+                if (!reglasUsuario.puedeRealizar(admin, ReglasUsuario.Accion.GESTIONAR_ASIGNACION)) {
                         log.warn("Usuario sin permisos para gestionar asignaciones: id={}", dto.getAdministradorId());
                         throw new AccesoDenegadoException(
                                         "Solo un administrador habilitado puede gestionar asignaciones");
@@ -57,7 +57,7 @@ public class AsignacionService {
 
                 // Solo se le puede asignar un punto a un recolector
                 Usuario recolector = usuarioRepository.findById(dto.getRecolectorId())
-                                .filter(reglasUsuario::esRecolectorHabilitado)
+                                .filter(r -> reglasUsuario.puedeRealizar(r, ReglasUsuario.Accion.REGISTRAR_RECOLECCION))
                                 .orElseThrow(() -> {
                                         log.warn("Recolector inexistente o inhabilitado: id={}", dto.getRecolectorId());
                                         return new RecursoNoEncontradoException(
